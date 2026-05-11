@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    container_name: yab-api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongodb
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/yab
+
+  mongodb:
+    image: mongo:latest
+    platform: linux/amd64
+    container_name: yab-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: yab
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:

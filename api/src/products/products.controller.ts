@@ -1,0 +1,22 @@
+import { Controller, Get, Param, NotFoundException } from '@nestjs/common';
+import { ProductsService } from './products.service';
+import { Product } from './dto/product.dto';
+
+@Controller('products')
+export class ProductsController {
+  constructor(private readonly productsService: ProductsService) {}
+
+  @Get()
+  async findAll(): Promise<Product[]> {
+    return this.productsService.findAll();
+  }
+
+  @Get(':id')
+  async findOne(@Param('id') id: string): Promise<Product> {
+    const product = await this.productsService.findOne(+id);
+    if (!product) {
+      throw new NotFoundException(`Product with ID ${id} not found`);
+    }
+    return product;
+  }
+}

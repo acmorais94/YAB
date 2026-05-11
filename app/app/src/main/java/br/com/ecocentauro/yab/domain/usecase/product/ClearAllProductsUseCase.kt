@@ -1,0 +1,11 @@
+package br.com.ecocentauro.yab.domain.usecase.product
+
+import br.com.ecocentauro.yab.domain.repository.ProductLocalDataSource
+
+class ClearAllProductsUseCase(
+    private val productLocalDataSource: ProductLocalDataSource
+) {
+    suspend operator fun invoke() {
+        productLocalDataSource.clearAllProducts()
+    }
+}
